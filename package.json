@@ -1,0 +1,19 @@
+{
+  "name": "message-writer",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "message-writer": "bin/message-writer.ts"
+  },
+  "scripts": {
+    "write": "tsx bin/message-writer.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openai": "^3.3.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

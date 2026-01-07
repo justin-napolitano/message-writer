@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+TSX_BIN="$SCRIPT_DIR/node_modules/.bin/tsx"
+TARGET="$SCRIPT_DIR/bin/message-writer.ts"
+
+if [[ ! -f "$TARGET" ]]; then
+  echo "Unable to locate $TARGET" >&2
+  exit 1
+fi
+
+if [[ -x "$TSX_BIN" ]]; then
+  exec "$TSX_BIN" "$TARGET" "$@"
+fi
+
+echo "Installing local dependencies (only runs the first time)..." >&2
+npm install >&2
+exec "$SCRIPT_DIR/node_modules/.bin/tsx" "$TARGET" "$@"
